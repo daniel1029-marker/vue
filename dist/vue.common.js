@@ -1,5 +1,5 @@
 /*!
- * Vue.js v2.0.6
+ * Vue.js v2.0.7
  * (c) 2014-2016 Evan You
  * Released under the MIT License.
  */
@@ -1596,7 +1596,9 @@ function normalizeChildren (
         }
       } else if (c instanceof VNode) {
         if (c.text && last && last.text) {
-          last.text += c.text;
+          if (!last.isCloned) {
+            last.text += c.text;
+          }
         } else {
           // inherit parent namespace
           if (ns) {
@@ -3416,7 +3418,7 @@ Object.defineProperty(Vue$2.prototype, '$isServer', {
   get: function () { return config._isServer; }
 });
 
-Vue$2.version = '2.0.6';
+Vue$2.version = '2.0.7';
 
 /*  */
 
